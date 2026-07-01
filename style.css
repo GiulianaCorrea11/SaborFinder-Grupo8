@@ -1,0 +1,364 @@
+/* VARIABLES Y ESTILOS GENERALES */
+:root {
+    --color-primary: #198754;
+    --color-primary-hover: #146c43;
+    --color-primary-subtle: #e8f5e9;
+    --color-text-dark: #2c3e50;
+    --color-text-muted: #6c757d;
+    --color-border: #f1f3f5;
+    --color-bg-light: #f8f9fa;
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    background-color: #fcfcfc;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografías Especiales */
+h1,
+h2,
+h3,
+.logo-text,
+#recipeDetailLabel {
+    font-family: var(--font-serif);
+    font-weight: 700;
+}
+
+h4,
+h5,
+h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+}
+
+.logo-text {
+    letter-spacing: -0.5px;
+}
+
+/* LAYOUT Y SIDEBARS */
+header {
+    border-color: var(--color-border) !important;
+}
+
+aside {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+/* Scrollbar estética para categorías y lista de favoritos */
+.scrollbar-estetica::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+.scrollbar-estetica::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-estetica::-webkit-scrollbar-thumb {
+    background: #dee2e6;
+    border-radius: 10px;
+}
+
+.scrollbar-estetica::-webkit-scrollbar-thumb:hover {
+    background: #ced4da;
+}
+
+/* BUSCADOR Y BANNER HERO */
+.hero-banner {
+    background: linear-gradient(135deg, #e8f5e9 0%, #d4edd6 100%) !important;
+    border: none;
+}
+
+.hero-banner h1 {
+    letter-spacing: -0.8px;
+}
+
+.search-bar-header .form-control,
+#search-form .form-control {
+    border-color: #e2e8f0;
+}
+
+.search-bar-header .form-control:focus,
+#search-form .form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.12);
+}
+
+/* CATEGORÍAS Y CHIPS DE ETIQUETAS */
+.category-chip {
+    min-width: 105px;
+    border-color: var(--color-border) !important;
+    background-color: #ffffff;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 16px !important;
+}
+
+.category-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+    background-color: #ffffff;
+    border-color: var(--color-primary) !important;
+}
+
+.category-chip.active {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #ffffff !important;
+}
+
+.category-chip.active i,
+.category-chip.active span,
+.category-chip.active div {
+    color: #ffffff !important;
+}
+
+/* Chips de Etiquetas */
+.tag-chip {
+    background-color: #ffffff;
+    color: var(--color-text-dark);
+    border: 1px solid #e2e8f0;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.tag-chip:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-subtle);
+    color: var(--color-primary);
+}
+
+.tag-chip.active {
+    background-color: var(--color-primary-subtle);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* TARJETAS DE RECETA */
+.recipe-card {
+    border: 1px solid var(--color-border) !important;
+    border-radius: 16px !important;
+    background-color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.06) !important;
+    border-color: #d4edd6 !important;
+}
+
+.recipe-card-img-container {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+}
+
+.recipe-card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.recipe-card:hover .recipe-card-img-container img {
+    transform: scale(1.06);
+}
+
+/* Botón Favorito Flotante */
+.btn-fav-action {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.btn-fav-action:hover {
+    transform: scale(1.15);
+    background-color: #ffffff !important;
+}
+
+/* HISTORIAL Y PANEL LATERAL DERECHO */
+.history-item {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.history-item:hover {
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.history-item .btn-remove-history {
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    border: none;
+    background: transparent;
+    padding: 0;
+    line-height: 1;
+}
+
+.history-item:hover .btn-remove-history {
+    opacity: 1;
+}
+
+/* Favoritos Laterales */
+.fav-sidebar-item {
+    animation: slideIn 0.3s ease-out;
+    border: 1px solid var(--color-border) !important;
+    transition: all 0.2s ease;
+}
+
+.fav-sidebar-item:hover {
+    border-color: var(--color-primary) !important;
+    background-color: var(--color-primary-subtle) !important;
+}
+
+/* MODALES Y DETALLES */
+.text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* PAGINACIÓN */
+.pagination .page-link {
+    color: var(--color-primary);
+    border-color: #dee2e6;
+    border-radius: 8px;
+    margin: 0 3px;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* SHIMMER SKELETON LOADING */
+.skeleton-card {
+    pointer-events: none;
+}
+
+.skeleton-image {
+    background: #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton-text {
+    background: #e2e8f0;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton-title {
+    height: 18px;
+    width: 70%;
+}
+
+.skeleton-desc {
+    height: 12px;
+    width: 90%;
+}
+
+.skeleton-meta {
+    height: 12px;
+    width: 30%;
+}
+
+.skeleton-image::after,
+.skeleton-text::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pulse {
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    14% {
+        transform: scale(1.1);
+    }
+
+    28% {
+        transform: scale(1);
+    }
+
+    42% {
+        transform: scale(1.1);
+    }
+
+    70% {
+        transform: scale(1);
+    }
+}
+
+/* --- FORZAR que el contenedor del modal se posicione sobre el fondo */
+.modal {
+    z-index: 1060 !important;
+}
+
+/* --- Asegurar que el fondo oscuro quede por debajo del modal */
+.modal-backdrop {
+    z-index: 1050 !important;
+}

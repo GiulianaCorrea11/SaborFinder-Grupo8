@@ -1,0 +1,17 @@
+{
+  "name": "saborfinder",
+  "version": "1.0.0",
+  "description": "Buscador de recetas SaborFinder",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server ./ -p 8080"
+  },
+  "keywords": [],
+  "author": "Grupo 8",
+  "contributors": [
+    "Giuliana Correa",
+    "Guadalupe Bonacci",
+    "Pamela Contreras"
+  ],
+  "license": "ISC"
+}
